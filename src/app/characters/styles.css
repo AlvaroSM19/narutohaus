@@ -1,0 +1,229 @@
+/* ========================================
+   Wiki Card - Space Pirate Fantasy Theme
+   ======================================== */
+
+.wiki-card {
+  /* Estructura base */
+  position: relative;
+  border-radius: 15px;
+  padding: 24px;
+  overflow: hidden;
+  
+  /* Fondo con imagen de nebulosa */
+  background-image: url('/wiki/card-background.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  
+  /* Efecto de cristal (Glassmorphism) */
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  
+  /* Borde semitransparente dorado */
+  border: 1px solid rgba(207, 168, 100, 0.3);
+  
+  /* Sombra para profundidad */
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    inset 0 0 80px rgba(0, 0, 0, 0.1);
+  
+  /* Transición suave para hover */
+  transition: 
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* Overlay oscuro para legibilidad del texto blanco */
+.wiki-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 17, 23, 0.75) 0%,
+    rgba(15, 10, 25, 0.6) 40%,
+    rgba(11, 17, 23, 0.8) 100%
+  );
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Borde brillante decorativo */
+.wiki-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(251, 191, 36, 0.15) 0%,
+    transparent 30%,
+    transparent 70%,
+    rgba(139, 92, 246, 0.1) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Contenido encima del overlay */
+.wiki-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Efecto hover interactivo */
+.wiki-card:hover {
+  transform: scale(1.02) translateY(-4px);
+  border-color: rgba(251, 191, 36, 0.5);
+  box-shadow: 
+    0 16px 48px rgba(0, 0, 0, 0.5),
+    0 0 30px rgba(251, 191, 36, 0.15),
+    0 0 0 1px rgba(251, 191, 36, 0.2);
+}
+
+.wiki-card:hover::before {
+  background: linear-gradient(
+    180deg,
+    rgba(11, 17, 23, 0.65) 0%,
+    rgba(15, 10, 25, 0.5) 40%,
+    rgba(11, 17, 23, 0.7) 100%
+  );
+}
+
+/* ========================================
+   Tipografía - Fantasy Adventure Theme
+   ======================================== */
+
+.wiki-card {
+  font-family: 
+    'Cinzel',           /* Fantasy serif elegante */
+    'Pirata One',       /* Estilo pirata */
+    'Uncial Antiqua',   /* Medieval */
+    'Georgia',          /* Fallback serif */
+    serif;
+  color: #f1f5f9;       /* Texto blanco/slate claro */
+}
+
+/* Título de la carta */
+.card-title {
+  font-family: 'Cinzel', 'Pirata One', Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fbbf24;
+  text-shadow: 
+    0 0 20px rgba(251, 191, 36, 0.5),
+    2px 2px 4px rgba(0, 0, 0, 0.8);
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+/* Contenido de la carta */
+.card-content {
+  font-family: 'Lato', 'Open Sans', 'Segoe UI', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Subtítulos */
+.card-subtitle {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(207, 168, 100, 0.8);
+  margin-bottom: 4px;
+}
+
+/* Labels/Etiquetas */
+.card-label {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  background: linear-gradient(
+    180deg,
+    rgba(139, 92, 246, 0.3) 0%,
+    rgba(139, 92, 246, 0.15) 100%
+  );
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  color: #c4b5fd;
+}
+
+/* Variante de label - Dorada */
+.card-label--gold {
+  background: linear-gradient(
+    180deg,
+    rgba(251, 191, 36, 0.3) 0%,
+    rgba(207, 168, 100, 0.15) 100%
+  );
+  border-color: rgba(251, 191, 36, 0.4);
+  color: #fcd34d;
+}
+
+/* Variante de label - Cyan */
+.card-label--cyan {
+  background: linear-gradient(
+    180deg,
+    rgba(6, 182, 212, 0.3) 0%,
+    rgba(6, 182, 212, 0.1) 100%
+  );
+  border-color: rgba(6, 182, 212, 0.4);
+  color: #67e8f9;
+}
+
+/* Variante de label - Roja */
+.card-label--red {
+  background: linear-gradient(
+    180deg,
+    rgba(220, 38, 38, 0.3) 0%,
+    rgba(220, 38, 38, 0.15) 100%
+  );
+  border-color: rgba(220, 38, 38, 0.4);
+  color: #fca5a5;
+}
+
+/* ========================================
+   Parchment Effect (Legacy)
+   ======================================== */
+
+.parchment-card {
+  position: relative;
+  background: linear-gradient(135deg, #5a3d17 0%, #8a6124 25%, #cfa864 58%, #e6c98a 82%);
+  color: #2d1c0b;
+}
+.parchment-card:before,
+.parchment-card:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.parchment-card:before {
+  background:
+    repeating-linear-gradient(25deg, rgba(70,40,10,0.09) 0 2px, transparent 2px 11px),
+    linear-gradient(to bottom, rgba(255,240,200,0.18), rgba(120,70,30,0.15));
+  mix-blend-mode: overlay;
+  opacity: .55;
+}
+.parchment-card:after {
+  background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.35), rgba(255,255,255,0) 60%),
+              linear-gradient(to bottom right, rgba(0,0,0,0.25), rgba(0,0,0,0));
+  mix-blend-mode: soft-light;
+  opacity: .35;
+}
+.parchment-card .parchment-frame {
+  position: relative;
+  border: 4px solid #3e2a18;
+  background: #e4c79e;
+  box-shadow: inset 0 0 6px rgba(0,0,0,0.25);
+}

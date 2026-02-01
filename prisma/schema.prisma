@@ -1,0 +1,98 @@
+// Prisma schema for persistent storage (users, sessions, progress)
+// Run: npx prisma migrate dev --name init  (after installing prisma)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  username  String   @unique
+  password  String
+  avatarId  String?  // optional character id
+  // XP & leveling
+  xpTotal   Int      @default(0)
+  level     Int      @default(1)
+  lastLevelUpAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  sessions  Session[]
+  progress  Progress?
+  userCards UserCard[]
+  xpEvents  XpEvent[]
+  rewardGrants RewardGrant[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String
+  createdAt DateTime @default(now())
+  expiresAt DateTime // we can enforce TTL manually
+  // simple index for cleanup queries
+  @@index([userId])
+}
+
+model Progress {
+  id        String   @id @default(cuid())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String   @unique
+  data      String   // JSON string of UserProgress
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+}
+
+model Card {
+  id          String   @id           // e.g. 'founder-2025'
+  title       String
+  subtitle    String?
+  description String
+  imageUrl    String
+  rarity      String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  userCards   UserCard[]
+}
+
+model UserCard {
+  id         String   @id @default(cuid())
+  userId     String
+  cardId     String
+  awardedAt  DateTime @default(now())
+  source     String   // 'award:founder-window', 'promo:xyz', etc.
+  meta       String?
+  user       User     @relation(fields: [userId], references: [id])
+  card       Card     @relation(fields: [cardId], references: [id])
+  @@unique([userId, cardId])
+}
+
+// XP audit trail for grants and analytics
+model XpEvent {
+  id        String   @id @default(cuid())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String
+  kind      String   // e.g., 'game:tapone:first-win', 'streak:daily'
+  amount    Int
+  meta      String?
+  createdAt DateTime @default(now())
+  @@index([userId, createdAt])
+  @@index([userId, kind, createdAt])
+}
+
+// Generic reward record for level-up and promos (cards, titles, cosmetics)
+model RewardGrant {
+  id        String   @id @default(cuid())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String
+  rewardType String  // 'card' | 'title' | 'skin' | ...
+  refId     String?
+  meta      String?
+  createdAt DateTime @default(now())
+  @@index([userId, createdAt])
+}

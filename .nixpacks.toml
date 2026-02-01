@@ -1,0 +1,9 @@
+# Ensure bash is available for build steps (platform invoking /bin/bash)
+[phases.setup]
+nixPkgs = ["bash"]
+
+[phases.build]
+cmds = ["npm ci", "npm run build"]
+
+[phases.install]
+# Skip automatic install since we handle in build; or leave empty to use default

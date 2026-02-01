@@ -1,0 +1,48 @@
+{
+  "base_url": "https://dattebayo-api.onrender.com",
+  "generated_at_utc": "2025-08-16T00:04:53.852984+00:00",
+  "limit": 100,
+  "collections": [
+    {
+      "name": "characters",
+      "file": "characters.json",
+      "count": 1431
+    },
+    {
+      "name": "clans",
+      "file": "clans.json",
+      "count": 58
+    },
+    {
+      "name": "villages",
+      "file": "villages.json",
+      "count": 39
+    },
+    {
+      "name": "kekkei-genkai",
+      "file": "kekkei_genkai.json",
+      "count": 39
+    },
+    {
+      "name": "tailed-beasts",
+      "file": "tailed_beasts.json",
+      "count": 10
+    },
+    {
+      "name": "teams",
+      "file": "teams.json",
+      "count": 191
+    },
+    {
+      "name": "akatsuki",
+      "file": "akatsuki.json",
+      "count": 44
+    },
+    {
+      "name": "kara",
+      "file": "kara.json",
+      "count": 32
+    }
+  ],
+  "total_items": 1844
+}

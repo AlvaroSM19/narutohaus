@@ -1,0 +1,376 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Simple CSS variables for NarutoHaus */
+:root {
+  /* Base theme colors - Naruto Orange/Black theme */
+  --background: 220 20% 4%;      /* Very dark blue-black */
+  --foreground: 35 100% 95%;     /* Warm off-white */
+  
+  --card: 220 20% 7%;            /* Dark card background */
+  --card-foreground: 35 100% 95%;
+  
+  --primary: 25 95% 53%;         /* Naruto Orange */
+  --primary-foreground: 220 20% 5%;
+  
+  --secondary: 0 85% 50%;        /* Sharingan Red */
+  --secondary-foreground: 35 100% 95%;
+  
+  --muted: 220 15% 12%;          /* Dark gray */
+  --muted-foreground: 35 60% 60%;
+  
+  --accent: 40 100% 55%;         /* Golden yellow (Kurama) */
+  --accent-foreground: 220 20% 5%;
+  
+  --border: 25 30% 20%;          /* Orange-tinted borders */
+  --input: 220 15% 15%;          /* Inputs */
+  --ring: 25 95% 53%;            /* Focus ring - Orange */
+  
+  --radius: 0.75rem;             /* Border radius */
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: 'Inter', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Character card animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.character-card {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Gradient text utility */
+.gradient-text {
+  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Radial gradient utility */
+.bg-gradient-radial {
+  background: radial-gradient(circle, var(--tw-gradient-stops));
+}
+
+/* Wallpaper selector styles */
+.wallpaper-body {
+  transition: background-image 0.5s ease-in-out;
+}
+
+.wallpaper-body.has-custom-bg {
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Hard-disable any default gradient when custom wallpaper is active */
+body.has-custom-bg,
+html.has-custom-bg {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* Overlay para wallpapers personalizados */
+#wallpaper-overlay {
+  backdrop-filter: blur(0.5px);
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Full-screen background layer for selected wallpaper */
+#wallpaper-bg {
+  z-index: 0;
+}
+
+/* Asegurar que el contenido esté por encima del wallpaper */
+.wallpaper-content {
+  position: relative;
+  z-index: 10;
+}
+
+/* Clase especial para dropdown con máximo z-index */
+.dropdown-highest {
+  z-index: 2147483647 !important; /* Máximo z-index posible */
+  position: fixed !important;
+}
+
+.backdrop-highest {
+  z-index: 2147483646 !important;
+  position: fixed !important;
+}
+
+/* When a custom wallpaper is active, reduce header overlays so the background is visible */
+body.has-custom-bg .header-bg-overlay {
+  opacity: 0.7 !important;
+}
+body.has-custom-bg .header-pattern-overlay {
+  opacity: 0.15 !important;
+}
+
+/* Tone down global radial overlays when a custom wallpaper is active */
+body.has-custom-bg .wallpaper-global-overlay {
+  opacity: 0.08 !important;
+}
+
+/* Replace homepage yellow skull background with selected wallpaper */
+body.has-custom-bg .homepage-flag-bg {
+  display: none !important;
+}
+
+/* (removed) op-frame 9-slice styles */
+
+/* --- Naruto Themed Enhancements --- */
+.op-card {
+  position: relative;
+  background: linear-gradient(145deg, rgba(20,12,8,0.90) 0%, rgba(40,20,10,0.82) 55%, rgba(255,100,30,0.12) 100%);
+  border: 1px solid rgba(255,140,60,0.30);
+  box-shadow: 0 4px 18px -4px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,120,40,0.08) inset;
+}
+.op-card:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 25% 20%, rgba(255,140,60,0.22), transparent 60%);
+  mix-blend-mode: overlay;
+  opacity: 0.55;
+  transition: opacity .6s ease;
+  pointer-events: none;
+}
+.op-card:hover:before { opacity: 0.85; }
+.op-card-disabled { filter: grayscale(12%) brightness(.92); }
+
+/* --- Enhanced Game Tiles (homepage) - Naruto Orange theme --- */
+.op-game-tile {
+  --tile-bg: linear-gradient(145deg, rgba(20,12,8,0.92) 0%, rgba(40,20,10,0.85) 55%, rgba(255,100,30,0.15) 100%);
+  background: var(--tile-bg);
+  border: 1.5px solid rgba(255,120,50,0.30);
+  box-shadow:
+    0 2px 6px -2px rgba(0,0,0,0.70),
+    0 0 0 1px rgba(255,120,50,0.06) inset,
+    0 0 0 0 rgba(var(--glow-rgb,255,100,30),0.6),
+    0 0 0 0 rgba(var(--glow-rgb,255,100,30),0.35) inset;
+  transition: box-shadow .5s ease, border-color .5s ease, transform .4s ease;
+  position: relative;
+}
+.op-game-tile:before, .op-game-tile:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.op-game-tile:before { /* subtle chakra glow */
+  background:
+    radial-gradient(circle at 26% 18%, rgba(255,150,80,0.22), transparent 60%),
+    radial-gradient(circle at 80% 75%, rgba(255,80,40,0.18), transparent 65%);
+  mix-blend-mode: overlay;
+  opacity: .55;
+  transition: opacity .6s ease;
+}
+.op-game-tile:after { /* animated orange frame glow */
+  background:
+    conic-gradient(from 0deg, rgba(255,120,50,0.18), transparent 55%, rgba(255,120,50,0.18)),
+    linear-gradient(140deg, rgba(255,120,50,0.10), transparent 40%, rgba(255,80,30,0.10));
+  mask: linear-gradient(#000,#000) content-box, linear-gradient(#000,#000);
+  -webkit-mask: linear-gradient(#000,#000) content-box, linear-gradient(#000,#000);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  padding: 1px; /* frame thickness */
+  opacity: 0;
+  transform: scale(.95);
+  filter: blur(.5px) brightness(1.15);
+  transition: opacity .5s ease, transform .5s ease;
+}
+.op-game-tile:hover {
+  border-color: color-mix(in srgb, var(--glow, #ffc874) 60%, #ffecb3);
+  box-shadow:
+    0 10px 28px -8px rgba(0,0,0,0.75),
+    0 0 0 1px rgba(255,220,160,0.12) inset,
+    0 0 14px 2px var(--glow, #ffc874),
+    0 0 28px 10px color-mix(in srgb, var(--glow, #ffc874) 35%, transparent),
+    0 0 0 1px var(--glow, #ffc874) inset;
+}
+.op-game-tile:hover:before { opacity: .85; }
+.op-game-tile:hover:after { opacity: .9; transform: scale(1); }
+
+/* Fancy corner ornaments (anchors & skull hints) */
+.op-game-tile .op-corners { pointer-events: none; }
+.op-game-tile .op-corners span { position:absolute; width:18px; height:18px; display:block; }
+.op-game-tile .op-corners span:before {
+  content:""; position:absolute; inset:0; border:2px solid var(--glow, #ffc874); border-radius:4px; opacity:.55; transform:rotate(45deg) scale(.75); box-shadow:0 0 6px -1px var(--glow, #ffc874); transition:all .5s ease;
+}
+.op-game-tile:hover .op-corners span:before { opacity:.95; transform:rotate(45deg) scale(.95); }
+.op-game-tile .op-corners .tl { top:6px; left:6px; }
+.op-game-tile .op-corners .tr { top:6px; right:6px; }
+.op-game-tile .op-corners .bl { bottom:6px; left:6px; }
+.op-game-tile .op-corners .br { bottom:6px; right:6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .op-game-tile, .op-game-tile:after { transition: none; }
+}
+
+.op-badge {
+  position: relative;
+  overflow: hidden;
+}
+.op-badge:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255,215,140,0.18), rgba(255,184,80,0.05));
+  mix-blend-mode: overlay;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.op-map-overlay {
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255,210,120,0.06) 0 2px, transparent 2px 12px),
+    repeating-linear-gradient(-45deg, rgba(255,210,120,0.05) 0 2px, transparent 2px 12px);
+  background-size: 140px 140px, 160px 160px;
+  animation: opSlowPan 40s linear infinite;
+}
+
+@keyframes opSlowPan {
+  0% { transform: translate3d(0,0,0); }
+  50% { transform: translate3d(-8%, -6%, 0); }
+  100% { transform: translate3d(0,0,0); }
+}
+
+.op-rope-divider {
+  width: 100%;
+  height: 10px;
+  background:
+    repeating-linear-gradient(45deg, #b07926 0 8px, #e8b457 8px 16px);
+  mask: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  box-shadow: 0 2px 4px -2px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,200,110,0.15) inset;
+}
+
+/* =============================================================
+   Reusable One Piece Wanted / Parchment Card Utility
+   Usage: add class "onepiece-card" to any container. Optional
+   modifiers: onepiece-card--flat, --hover, --tight, --tone-alt
+   ============================================================= */
+.onepiece-card {
+  --op-parchment: #fdf1dc;
+  --op-parchment-deep: #f5e2be;
+  --op-gold: #c9a227;
+  --op-gold-light: #e5c34f;
+  --op-burn: #7a4b15;
+  --op-ink: #3b2816;
+  position: relative;
+  background:
+    linear-gradient(130deg, var(--op-parchment) 0%, var(--op-parchment-deep) 70%),
+    repeating-linear-gradient(45deg, rgba(123,74,18,0.055) 0 8px, transparent 8px 16px);
+  border: 2px solid color-mix(in srgb, var(--op-gold) 75%, #fff8e1);
+  border-radius: 14px;
+  padding: 1.15rem 1.25rem 1.3rem;
+  color: var(--op-ink);
+  box-shadow:
+    0 2px 4px -2px rgba(0,0,0,0.55),
+    0 8px 22px -6px rgba(0,0,0,0.55),
+    0 0 0 1px rgba(255,230,170,0.35) inset,
+    0 0 0 2px rgba(255,255,255,0.15) inset;
+  overflow: hidden;
+}
+.onepiece-card:before, .onepiece-card:after {
+  content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
+}
+/* Fiber / vignette overlay */
+.onepiece-card:before {
+  background:
+    radial-gradient(circle at 25% 18%, rgba(255,220,150,0.42), transparent 62%),
+    radial-gradient(circle at 80% 75%, rgba(255,190,120,0.28), transparent 65%),
+    repeating-linear-gradient(0deg, rgba(90,54,18,0.05) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(90deg, rgba(120,70,20,0.04) 0 3px, transparent 3px 8px);
+  mix-blend-mode: multiply;
+  opacity: .70;
+  transition: opacity .6s ease;
+}
+/* Edge burn + frame glow */
+.onepiece-card:after {
+  background:
+    linear-gradient(145deg, rgba(122,75,21,0.28), rgba(122,75,21,0.05) 32%, transparent 60%),
+    radial-gradient(circle at 50% 120%, rgba(122,75,21,0.25), transparent 60%),
+    linear-gradient(var(--op-parchment) 0 0) padding-box,
+    linear-gradient(140deg, var(--op-gold), var(--op-gold-light)) border-box;
+  mask: linear-gradient(#000,#000) content-box, linear-gradient(#000,#000);
+  -webkit-mask: linear-gradient(#000,#000) content-box, linear-gradient(#000,#000);
+  mask-composite: exclude; -webkit-mask-composite: xor;
+  padding: 2px; /* border thickness for gradient frame */
+  mix-blend-mode: normal;
+  opacity: .85;
+  transition: opacity .5s ease, filter .5s ease;
+  filter: brightness(0.96) contrast(1.02);
+}
+.onepiece-card:hover:before { opacity: .9; }
+.onepiece-card:hover:after { filter: brightness(1.05) contrast(1.05); }
+
+/* Hover lift variant */
+.onepiece-card--hover { transition: transform .5s cubic-bezier(.22,.9,.25,1), box-shadow .5s ease; }
+.onepiece-card--hover:hover { transform: translateY(-6px) rotateX(2deg); box-shadow: 0 12px 28px -6px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,225,155,0.35) inset; }
+
+/* Tighter padding variant for grid usage */
+.onepiece-card--tight { padding: .85rem .9rem 1rem; }
+
+/* Alternate tone (slightly darker) */
+.onepiece-card--tone-alt { --op-parchment: #f7e3c2; --op-parchment-deep: #edd3a6; }
+
+/* Heading utility inside wanted posters */
+.onepiece-heading { font-family: "IM Fell English SC", "Georgia", serif; letter-spacing: .08em; text-transform: uppercase; font-weight: 900; }
+
+/* Burned edge helper class (apply to image wrapper) */
+.onepiece-burn {
+  position: relative; overflow: hidden; border-radius: 6px; isolation: isolate;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.25) inset, 0 0 0 2px rgba(255,235,200,0.25) inset;
+}
+.onepiece-burn:before { content:""; position:absolute; inset:0; background: radial-gradient(circle at 50% 110%, rgba(0,0,0,0.35), transparent 55%), radial-gradient(circle at 0% 0%, rgba(0,0,0,0.25), transparent 70%); mix-blend-mode: multiply; opacity: .55; }
+.onepiece-burn:after { content:""; position:absolute; inset:0; background: repeating-linear-gradient(45deg, rgba(0,0,0,0.06) 0 4px, rgba(0,0,0,0) 4px 10px); opacity:.35; }
+
+/* Small stamp badge utility */
+.onepiece-stamp {
+  position: relative; display:inline-flex; align-items:center; gap:.4ch; font-weight:700; font-size:.65rem; letter-spacing:.15em; text-transform:uppercase; padding:.4rem .65rem .45rem; border:2px solid var(--op-ink); color:var(--op-ink); background:linear-gradient(160deg,#f9e7c7,#f1d6ab); border-radius:10px; box-shadow:0 2px 4px -2px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.25) inset;
+}
+.onepiece-stamp[data-tone="red"] { --op-ink:#b22222; border-color:#b22222; color:#b22222; background:linear-gradient(155deg,#f7d3c8,#edb6a8); }
+.onepiece-stamp[data-tone="gold"] { --op-ink:#7a4b15; background:linear-gradient(155deg,#f8e2b8,#eecf93); }
+
+/* Icon token (replaces plain gradient square) */
+.op-icon-token { position:relative; display:flex; align-items:center; justify-content:center; width:3.25rem; height:3.25rem; border-radius:1rem; background:linear-gradient(145deg, color-mix(in srgb,var(--token-color,#8b5cf6) 82%, #ffffff) 0%, var(--token-color,#8b5cf6) 70%); box-shadow:0 2px 6px -2px rgba(0,0,0,.5),0 4px 14px -4px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08) inset,0 0 0 2px rgba(0,0,0,.35) inset; overflow:hidden; isolation:isolate; }
+.op-icon-token:before { content:""; position:absolute; inset:0; background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.55),transparent 60%),radial-gradient(circle at 75% 70%,rgba(255,255,255,.18),transparent 65%); mix-blend-mode:overlay; opacity:.55; }
+.op-icon-token:after { content:""; position:absolute; inset:0; background:repeating-linear-gradient(45deg,rgba(255,255,255,.15) 0 4px, transparent 4px 10px); mix-blend-mode:overlay; opacity:.25; }
+.op-icon-token .icon-fg { color:#fff; filter:drop-shadow(0 0 4px rgba(255,255,255,0.45)) drop-shadow(0 0 8px rgba(255,255,255,0.25)); }
+.group:hover .op-icon-token { transform:translateY(-2px) rotateX(8deg); transition:transform .6s cubic-bezier(.22,.9,.25,1); }
+@media (prefers-reduced-motion: reduce) { .group:hover .op-icon-token { transform:none; transition:none; } }
+
+/* Utility for parchment section backgrounds */
+.onepiece-parchment-section {
+  background:
+    linear-gradient(#f7e7c8,#f5e0b9 65%,#eed2a0),
+    repeating-linear-gradient(90deg, rgba(123,74,18,0.04) 0 2px, transparent 2px 6px);
+  position:relative;
+}
+.onepiece-parchment-section:before { content:""; position:absolute; inset:0; background: radial-gradient(circle at 18% 12%, rgba(255,230,180,0.4), transparent 65%), radial-gradient(circle at 82% 85%, rgba(255,210,150,0.25), transparent 60%); mix-blend-mode:multiply; opacity:.55; pointer-events:none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .onepiece-card--hover { transition: none; }
+  .onepiece-card--hover:hover { transform: none; }
+}
+
+

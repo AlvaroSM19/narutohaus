@@ -1,0 +1,35 @@
+version: '3.9'
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: animehaus-db
+    environment:
+      POSTGRES_USER: anime
+      POSTGRES_PASSWORD: animepass
+      POSTGRES_DB: animehaus
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U anime"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+  web:
+    build: .
+    container_name: animehaus-web
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://anime:animepass@db:5432/animehaus?schema=public
+      FORCE_DB: '1'
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    # Optionally mount local .env if you have extra secrets
+    # env_file:
+    #   - .env
+volumes:
+  pgdata:

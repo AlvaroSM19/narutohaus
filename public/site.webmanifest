@@ -1,0 +1,15 @@
+{
+  "name": "OnePieceHaus – One Piece Mini Games & Quizzes",
+  "short_name": "OnePieceHaus",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1F29",
+  "theme_color": "#1e3a8a",
+  "description": "Play One Piece mini games: Memory Cards, Connections, Wordle, Higher or Lower, Tic Tac Toe, Crew Quiz, OnePiecedle and more.",
+  "icons": [
+    { "src": "/favicon-32x32.png", "sizes": "32x32", "type": "image/png" },
+    { "src": "/favicon-16x16.png", "sizes": "16x16", "type": "image/png" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/favicon.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
